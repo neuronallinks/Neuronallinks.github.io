@@ -1,338 +1,312 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Code_NeetPG | NEET PG, INI-CET & UPSC CMS Mentorship</title>
-  <style>
-    :root {
-      --bg: #000000;
-      --card: #0a0a0a;
-      --text: #ffffff;
-      --muted: #a1a1aa;
-      --accent: #38bdf8;
-      --accent-hover: #0ea5e9;
-      --green: #22c55e;
-      --border: #222222;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 20px;
-    }
-    .container { max-width: 820px; margin: 0 auto; }
-    header {
-      text-align: center;
-      padding: 48px 20px 36px;
-      border-bottom: 1px solid var(--border);
-    }
-    h1 { font-size: 2.2rem; letter-spacing: -0.5px; margin-bottom: 10px; }
-    .tagline { color: var(--muted); font-size: 1.05rem; max-width: 580px; margin: 0 auto 24px; }
-    .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #000000;
-      font-weight: 700;
-      text-decoration: none;
-      padding: 13px 26px;
-      border-radius: 10px;
-      transition: background 0.2s;
-      border: none;
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
-    .btn:hover { background: var(--accent-hover); }
-    .btn-green {
-      background: var(--green);
-      color: #000000;
-    }
-    .btn-green:hover { background: #16a34a; }
-    .btn-outline {
-      background: transparent;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-    }
-    .btn-outline:hover {
-      background: var(--accent);
-      color: #000000;
-    }
-    .btn-sm {
-      display: inline-block;
-      margin-top: 12px;
-      background: transparent;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      font-weight: 600;
-      text-decoration: none;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .btn-sm:hover {
-      background: var(--accent);
-      color: #000000;
-    }
-    section { padding: 36px 0; border-bottom: 1px solid var(--border); }
-    h2 { font-size: 1.35rem; margin-bottom: 18px; color: var(--accent); }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-    }
-    .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
-    .card p { color: var(--muted); font-size: 0.92rem; }
-    .mentors {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-    .mentor-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-    }
-    .mentor-card img {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--border);
-      flex-shrink: 0;
-    }
-    .mentor-card h3 { font-size: 1.05rem; margin-bottom: 2px; }
-    .mentor-card span { color: var(--accent); font-size: 0.84rem; font-weight: 600; display: block; margin-bottom: 6px; }
-    .mentor-card p { color: var(--muted); font-size: 0.88rem; }
-
-    /* Booking & Payment Section */
-    .booking-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-    }
-    .fee-badge {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-    .booking-box p.sub {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 20px;
-    }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-    label {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    input, select {
-      width: 100%;
-      background: #000000;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 11px 12px;
-      font-size: 0.92rem;
-    }
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-    .slots {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-    .slot-btn {
-      background: #000000;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 14px;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .slot-btn:hover, .slot-btn.active {
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* Digital Bill / Invoice Card */
-    .bill-card {
-      display: none;
-      margin-top: 24px;
-      background: #050505;
-      border: 1px dashed var(--accent);
-      border-radius: 12px;
-      padding: 22px;
-    }
-    .bill-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-    }
-    .bill-header h3 { color: var(--accent); font-size: 1.1rem; }
-    .bill-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 6px 0;
-      font-size: 0.92rem;
-      border-bottom: 1px solid #141414;
-      gap: 12px;
-    }
-    .bill-row span:first-child { color: var(--muted); }
-    .bill-row span:last-child { text-align: right; word-break: break-all; }
-    .bill-total {
-      display: flex;
-      justify-content: space-between;
-      padding: 12px 0;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--green);
-    }
-    .pay-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 16px;
-    }
-    .status-msg {
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      display: none;
-    }
-    .status-ok {
-      background: rgba(34, 197, 94, 0.15);
-      border: 1px solid var(--green);
-      color: var(--green);
-    }
-    .status-err {
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid #ef4444;
-      color: #ef4444;
-    }
-    footer {
-      text-align: center;
-      padding: 28px 0 12px;
-      color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.8;
-    }
-    footer a { color: var(--accent); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CODE Neet Pg / INICET / FMGE | 1:1 Mentorship</title>
+<style>
+:root{--card:#0a0a0a;--text:#fff;--muted:#a1a1aa;--accent:#38bdf8;--green:#22c55e;--border:#222}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#000;color:var(--text);line-height:1.6;padding:20px}
+.container{max-width:820px;margin:0 auto}
+header{text-align:center;padding:48px 20px 36px;border-bottom:1px solid var(--border)}
+h1{font-size:2.2rem;margin-bottom:10px}
+h2{font-size:1.35rem;margin-bottom:18px;color:var(--accent)}
+h3{font-size:1.05rem}
+section{padding:36px 0;border-bottom:1px solid var(--border)}
+.tagline{color:var(--muted);max-width:580px;margin:0 auto 24px}
+.btn{display:inline-block;background:var(--accent);color:#000;font:700 .95rem inherit;font-family:inherit;text-decoration:none;text-align:center;padding:13px 26px;border-radius:10px;border:1px solid var(--accent);cursor:pointer}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn-green{background:var(--green);border-color:var(--green)}
+.btn-outline{background:transparent;color:var(--accent)}
+.btn-sm{display:inline-block;margin-top:12px;color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:8px 14px;font-size:.85rem;font-weight:600;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card,.booking-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px}
+.card p{color:var(--muted);font-size:.92rem}
+.mentor-card{display:flex;align-items:flex-start;gap:16px}
+.mentor-card img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid var(--border);flex-shrink:0}
+.mentor-card span{display:block;color:var(--accent);font-size:.84rem;font-weight:600;margin-bottom:6px}
+.fee-badge{display:inline-block;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:700;margin-bottom:14px}
+.sub,label{color:var(--muted);font-size:.9rem}
+.sub{margin-bottom:20px}
+label{display:block;margin-bottom:6px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.form-group{margin-bottom:16px}
+.form-grid .form-group{margin-bottom:0}
+.form-grid{margin-bottom:16px}
+input,select,textarea{width:100%;background:#000;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:11px 12px;font:inherit;font-size:1rem;color-scheme:dark}
+textarea{resize:vertical;min-height:76px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+.slots{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.slot-btn{background:#000;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:.88rem;cursor:pointer}
+.slot-btn.active{border-color:var(--accent);background:rgba(56,189,248,.15);color:var(--accent);font-weight:600}
+.bill-card{display:none;margin-top:24px;border:1px dashed var(--accent);border-radius:12px;padding:20px}
+.bill-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:.92rem;border-bottom:1px solid #141414}
+.bill-row span:first-child{color:var(--muted)}
+.bill-row span:last-child{text-align:right;font-weight:600;overflow-wrap:anywhere}
+.bill-total{color:var(--green);font-weight:700;padding:14px 0}
+.upi-box{background:#0c121e;border:1px solid #1e293b;border-radius:8px;padding:14px;margin-bottom:16px;font-size:.88rem;color:var(--muted)}
+.pay-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.status-msg{display:none;margin-top:16px;padding:12px;border-radius:8px;font-size:.9rem;border:1px solid}
+.status-ok{color:var(--green)}
+.status-err{color:#ef4444}
+footer{text-align:center;padding:32px 0 16px;color:var(--muted);font-size:.88rem;line-height:1.9}
+footer a{color:var(--accent);text-decoration:none}
+@media(max-width:600px){h1{font-size:1.75rem}.pay-actions .btn{width:100%}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>CODE Neet Pg / INICET / FMGE</h1>
-      <p class="tagline">
-        Peer mentorship, high-yield daily quizzes, PYQ breakdowns &amp; structured guidance for NEET PG, INI-CET, FMGE &amp; UPSC CMS aspirants.
-      </p>
-      <a href="https://t.me" target="_blank" rel="noopener" class="btn">
-        Join Telegram Channel
-      </a>
-    </header>
+<div class="container">
+<header>
+  <h1>CODE Neet Pg / INICET / FMGE</h1>
+  <p class="tagline">Peer mentorship, high-yield daily quizzes, PYQ breakdowns &amp; structured guidance for NEET PG, INI-CET, FMGE &amp; UPSC CMS aspirants.</p>
+  <a href="https://t.me/CODE_NeetPG" target="_blank" rel="noopener" class="btn">Join Telegram Channel</a>
+</header>
 
-    <section>
-      <h2>What We Offer</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Daily High-Yield Quizzes</h3>
-          <p>Clinical vignettes and rapid-fire MCQs curated around recent exam patterns.</p>
-        </div>
-        <div class="card">
-          <h3>PYQ Deep Dives</h3>
-          <p>Topic-wise previous year question analysis for NEET PG, INI-CET &amp; UPSC CMS.</p>
-        </div>
-        <div class="card">
-          <h3>Peer Mentorship</h3>
-          <p>Realistic revision schedules, study accountability threads, and exam strategy.</p>
-        </div>
+<section>
+  <h2>What We Offer</h2>
+  <div class="grid">
+    <div class="card"><h3>Daily High-Yield Quizzes</h3><p>Clinical vignettes and rapid-fire MCQs curated around recent exam patterns.</p></div>
+    <div class="card"><h3>PYQ Deep Dives</h3><p>Topic-wise previous year question analysis for NEET PG, INI-CET &amp; UPSC CMS.</p></div>
+    <div class="card"><h3>Peer Mentorship</h3><p>Realistic revision schedules, study accountability threads, and exam strategy.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Mentors</h2>
+  <div class="grid">
+    <div class="card mentor-card">
+      <img src="IMG_20261225_130913_340~2.jpg" alt="Dr. Deergha Jain">
+      <div>
+        <h3>Dr. Deergha Jain</h3>
+        <span>INI-CET May '26 AIR 1933 &bull; NEET PG '26 AIR 6518 &bull; UPSC CMS '26 Selected</span>
+        <p>Focuses on clinical integration, PYQ mapping &amp; high-yield revision strategies.</p>
+        <a href="#book-session" onclick="selectMentor('Dr. Deergha Jain')" class="btn-sm">Book 1:1 Session (₹100)</a>
       </div>
-    </section>
-
-    <section>
-      <h2>Mentors</h2>
-      <div class="mentors">
-        <div class="mentor-card">
-          <img src="IMG_20261225_130913_340~2.jpg" alt="Dr. Deergha Jain" />
-          <div>
-            <h3>Dr. Deergha Jain</h3>
-            <span>INI-CET May '26 AIR 1933 &bull; NEET PG '26 AIR 6518 &bull; UPSC CMS '26 Selected</span>
-            <p>Focuses on clinical integration, PYQ mapping &amp; high-yield revision strategies.</p>
-            <a href="#book-session" onclick="selectMentor('Dr. Deergha Jain')" class="btn-sm">
-              Book 1:1 Session (₹100)
-            </a>
-          </div>
-        </div>
-        <div class="mentor-card">
-          <img src="IMG_20261225_130902_940.jpg" alt="Dr. Ashutosh Chaturvedi" />
-          <div>
-            <h3>Dr. Ashutosh Chaturvedi</h3>
-            <span>MD Paediatrics, SMS Medical College &bull; NEET PG '26 AIR 6114 &bull; UPSC CMS '26 Selected</span>
-            <p>Focuses on daily quiz modules, rapid recall &amp; exam-day temperament.</p>
-            <a href="#book-session" onclick="selectMentor('Dr. Ashutosh Chaturvedi')" class="btn-sm">
-              Book 1:1 Session (₹100)
-            </a>
-          </div>
-        </div>
+    </div>
+    <div class="card mentor-card">
+      <img src="IMG_20261225_130902_940.jpg" alt="Dr. Ashutosh Chaturvedi">
+      <div>
+        <h3>Dr. Ashutosh Chaturvedi</h3>
+        <span>MD Paediatrics, SMS Medical College &bull; NEET PG '26 AIR 6114 &bull; UPSC CMS '26 Selected</span>
+        <p>Focuses on daily quiz modules, rapid recall &amp; exam-day temperament.</p>
+        <a href="#book-session" onclick="selectMentor('Dr. Ashutosh Chaturvedi')" class="btn-sm">Book 1:1 Session (₹100)</a>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <section id="book-session">
-      <h2>Book a 1:1 Mentorship Session</h2>
-      <div class="booking-box">
-        <div class="fee-badge">Session Fee: ₹100 / Session</div>
-        <p class="sub">Fill in your details, choose a slot, pay ₹100 via UPI, and confirm your booking to receive your invoice.</p>
-        
-        <div class="form-grid">
-          <div>
-            <label for="mentor">Choose Mentor</label>
-            <select id="mentor">
-              <option value="Dr. Deergha Jain">Dr. Deergha Jain (₹100)</option>
-              <option value="Dr. Ashutosh Chaturvedi">Dr. Ashutosh Chaturvedi (₹100)</option>
-              <option value="Both Mentors">Both Mentors (₹100)</option>
-            </select>
-          </div>
-          <div>
-            
-    
+<section id="book-session">
+  <h2>Book a 1:1 Mentorship Session</h2>
+  <div class="booking-box">
+    <div class="fee-badge">Session Fee: ₹100 / 30-Min Session</div>
+    <p class="sub">Select your mentor, target exam and time slot to generate your UPI invoice, then confirm your booking via WhatsApp and email.</p>
+
+    <div class="form-group"><label for="mentor">Choose Mentor *</label>
+      <select id="mentor">
+        <option value="Dr. Deergha Jain">Dr. Deergha Jain (₹100)</option>
+        <option value="Dr. Ashutosh Chaturvedi">Dr. Ashutosh Chaturvedi (₹100)</option>
+        <option value="Both Mentors">Both Mentors (₹100)</option>
+      </select></div>
+    <div class="form-grid">
+      <div class="form-group"><label for="student-name">Student Full Name *</label><input id="student-name" autocomplete="name"></div>
+      <div class="form-group"><label for="student-phone">WhatsApp Number *</label><input id="student-phone" type="tel" autocomplete="tel"></div>
+      <div class="form-group"><label for="student-email">Email ID *</label><input id="student-email" type="email" autocomplete="email"></div>
+      <div class="form-group"><label for="target-exam">Target Exam *</label>
+        <select id="target-exam"><option>NEET PG</option><option>INI-CET</option><option>UPSC CMS</option><option>FMGE</option></select></div>
+      <div class="form-group"><label for="session-date">Preferred Date *</label><input id="session-date" type="date"></div>
+    </div>
+    <div class="form-group"><label for="student-topic">Main Topic / Query (Optional)</label><textarea id="student-topic"></textarea></div>
+
+    <label>Select Session Timing Slot (IST) *</label>
+    <div class="slots">
+      <button type="button" class="slot-btn active">10:00 AM – 10:30 AM</button>
+      <button type="button" class="slot-btn">02:00 PM – 02:30 PM</button>
+      <button type="button" class="slot-btn">05:00 PM – 05:30 PM</button>
+      <button type="button" class="slot-btn">06:00 PM – 06:30 PM</button>
+      <button type="button" class="slot-btn">08:00 PM – 08:30 PM</button>
+      <button type="button" class="slot-btn">09:00 PM – 09:30 PM</button>
+      <button type="button" class="slot-btn">09:30 PM – 10:00 PM</button>
+    </div>
+    <button type="button" class="btn" onclick="generateBill()">Proceed to Pay ₹100 &amp; Generate Bill</button>
+
+    <div class="bill-card" id="bill-card">
+      <h3>Session Invoice <span id="bill-id"></span></h3>
+      <div class="bill-row"><span>Student Name</span><span id="b-name"></span></div>
+      <div class="bill-row"><span>WhatsApp / Email</span><span id="b-contact"></span></div>
+      <div class="bill-row"><span>Target Exam</span><span id="b-exam"></span></div>
+      <div class="bill-row"><span>Mentor</span><span id="b-mentor"></span></div>
+      <div class="bill-row"><span>Date &amp; Slot (IST)</span><span id="b-datetime"></span></div>
+      <div class="bill-row"><span>Session Topic</span><span id="b-topic"></span></div>
+      <div class="bill-row"><span>Payable to UPI ID</span><span id="b-upi"></span></div>
+      <div class="bill-total">Total Amount Payable: ₹100.00</div>
+      <div class="upi-box">
+        <p>Step 1: Tap "Pay ₹100 via UPI App" or pay through GPay / PhonePe / Paytm.</p>
+        <p>Step 2: Enter your 12-digit UPI Transaction ID / UTR.</p>
+        <p>Step 3: Tap "Confirm &amp; Email Bill Receipt".</p>
+        <p>Your booking is subject to payment verification and mentor availability.</p>
+        <p>UPI ID: <strong id="b-upi-copy"></strong></p>
+      </div>
+      <label for="utr-input">UPI Transaction ID / UTR *</label>
+      <input id="utr-input" inputmode="numeric" maxlength="12">
+      <div class="pay-actions">
+        <a id="upi-pay-link" class="btn btn-green" href="#">1. Pay ₹100 via UPI App</a>
+        <button type="button" class="btn" id="submit-email-btn" onclick="submitEmailNotification()">2. Confirm &amp; Email Bill Receipt</button>
+        <button type="button" class="btn btn-outline" onclick="sendWhatsAppBill()">Get Bill on WhatsApp</button>
+        <button type="button" class="btn btn-outline" onclick="copyUpiId()">Copy UPI ID</button>
+      </div>
+    </div>
+    <div class="status-msg" id="status-msg" role="status"></div>
+  </div>
+</section>
+
+<footer>
+  <p>Connect with us on <a href="https://t.me/CODE_NeetPG" target="_blank" rel="noopener">Telegram (@CODE_NeetPG)</a></p>
+  <p>Contact: <a href="mailto:neuronal.links@gmail.com">neuronal.links@gmail.com</a> • <a href="mailto:deergha11@gmail.com">deergha11@gmail.com</a></p>
+  <p>© 2026 CODE Neet Pg / INICET / FMGE (@CODE_NeetPG). All rights reserved.</p>
+</footer>
+</div>
+
+<script>
+var MENTOR_UPI = {
+  'Dr. Deergha Jain': { upi: '9929302220@ptsbi', payee: 'Dr. Deergha Jain', whatsapp: '919929302220' },
+  'Dr. Ashutosh Chaturvedi': { upi: '9414144739@ptsbi', payee: 'Dr. Ashutosh Chaturvedi', whatsapp: '919414144739' },
+  'Both Mentors': { upi: '9414144739@ptsbi', payee: 'CODE NeetPG Mentorship', whatsapp: '919414144739' }
+};
+var SESSION_FEE = '100';
+var chosenSlot = '10:00 AM – 10:30 AM';
+var currentBill = null;
+
+function el(id) { return document.getElementById(id); }
+function getLocalDate() {
+  var d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+el('session-date').min = getLocalDate();
+
+document.querySelectorAll('.slot-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('.slot-btn').forEach(function (b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    chosenSlot = btn.textContent;
+  });
+});
+
+function selectMentor(name) { el('mentor').value = name; }
+
+function showStatus(msg, error) {
+  var box = el('status-msg');
+  box.textContent = msg;
+  box.className = 'status-msg ' + (error ? 'status-err' : 'status-ok');
+  box.style.display = 'block';
+}
+
+function generateBill() {
+  var mentor = el('mentor').value;
+  var name = el('student-name').value.trim();
+  var phone = el('student-phone').value.replace(/\D/g, '');
+  var email = el('student-email').value.trim();
+  var exam = el('target-exam').value;
+  var date = el('session-date').value;
+  var topic = el('student-topic').value.trim() || 'General Strategy & Guidance';
+
+  if (!name || !phone || !email || !date) return showStatus('Please fill in your Full Name, WhatsApp Number, Email ID, and Preferred Date.', true);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showStatus('Please enter a valid Email ID.', true);
+  if (phone.length < 10 || phone.length > 15) return showStatus('Please enter a valid WhatsApp number.', true);
+  if (date < getLocalDate()) return showStatus('Please select today or a future date.', true);
+  if (phone.length === 10) phone = '91' + phone;
+
+  var info = MENTOR_UPI[mentor];
+  var id = 'CNPG-' + Date.now().toString().slice(-8);
+  currentBill = { invoiceId: id, mentor: mentor, name: name, phone: phone, email: email, exam: exam,
+    date: date, slot: chosenSlot, topic: topic, upiId: info.upi, whatsapp: info.whatsapp };
+
+  el('bill-id').textContent = '#' + id;
+  el('b-name').textContent = name;
+  el('b-contact').textContent = '+' + phone + ' | ' + email;
+  el('b-exam').textContent = exam;
+  el('b-mentor').textContent = mentor;
+  el('b-datetime').textContent = date + ' | ' + chosenSlot;
+  el('b-topic').textContent = topic;
+  el('b-upi').textContent = info.upi;
+  el('b-upi-copy').textContent = info.upi;
+  el('upi-pay-link').href = 'upi://pay?pa=' + encodeURIComponent(info.upi) +
+    '&pn=' + encodeURIComponent(info.payee) + '&am=' + SESSION_FEE +
+    '&cu=INR&tn=' + encodeURIComponent(id + ' ' + name);
+  el('utr-input').value = '';
+  el('submit-email-btn').disabled = false;
+  el('submit-email-btn').textContent = '2. Confirm & Email Bill Receipt';
+  el('status-msg').style.display = 'none';
+  el('bill-card').style.display = 'block';
+  el('bill-card').scrollIntoView({ behavior: 'smooth' });
+}
+
+async function submitEmailNotification() {
+  if (!currentBill) return showStatus('Generate your invoice first.', true);
+  var utr = el('utr-input').value.trim();
+  if (!/^\d{12}$/.test(utr)) return showStatus('Please enter your valid 12-digit UPI Transaction ID / UTR.', true);
+
+  var btn = el('submit-email-btn');
+  var bill = currentBill;
+  btn.disabled = true;
+  btn.textContent = 'Sending Notification...';
+  try {
+    var response = await fetch('https://formsubmit.co/ajax/neuronal.links@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: 'New CODE NeetPG Booking #' + bill.invoiceId,
+        _cc: bill.email + ',deergha11@gmail.com',
+        _template: 'table',
+        Invoice_ID: '#' + bill.invoiceId,
+        Student_Name: bill.name,
+        WhatsApp_Number: '+' + bill.phone,
+        Student_Email: bill.email,
+        Target_Exam: bill.exam,
+        Mentor: bill.mentor,
+        Paid_To_UPI: bill.upiId,
+        Date_and_Slot_IST: bill.date + ' | ' + bill.slot,
+        Session_Topic: bill.topic,
+        Amount_Paid: '₹100 INR (unverified)',
+        UPI_Transaction_UTR: utr
+      })
+    });
+    var result = await response.json();
+    if (!response.ok || String(result.success) !== 'true') throw new Error('Email failed');
+    showStatus('Booking notification submitted! Invoice #' + bill.invoiceId + '. Please await payment and slot verification.', false);
+    btn.textContent = 'Notification Submitted';
+  } catch (error) {
+    showStatus('Automatic email could not be sent. Please use WhatsApp or email neuronal.links@gmail.com directly.', true);
+    btn.disabled = false;
+    btn.textContent = '2. Confirm & Email Bill Receipt';
+  }
+}
+
+function sendWhatsAppBill() {
+  if (!currentBill) return showStatus('Please generate your invoice first.', true);
+  var bill = currentBill;
+  var utr = el('utr-input').value.trim() || 'Pending / Screenshot Attached';
+  var msg = 'CODE 1:1 MENTORSHIP BOOKING RECEIPT\n\n' +
+    'Invoice: #' + bill.invoiceId + '\nStudent: ' + bill.name + '\nWhatsApp: +' + bill.phone +
+    '\nEmail: ' + bill.email + '\nTarget Exam: ' + bill.exam + '\nMentor: ' + bill.mentor +
+    '\nUPI ID: ' + bill.upiId + '\nDate: ' + bill.date + '\nTime: ' + bill.slot + ' (IST)' +
+    '\nFocus Area: ' + bill.topic + '\nAmount: ₹100\nUPI Transaction ID: ' + utr +
+    '\n\nPlease confirm my mentorship booking.\n\nCODE NeetPG Mentorship';
+  window.open('https://wa.me/' + bill.whatsapp + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+}
+
+async function copyUpiId() {
+  if (!currentBill) return showStatus('Generate your invoice first.', true);
+  try {
+    await navigator.clipboard.writeText(currentBill.upiId);
+    showStatus('UPI ID copied: ' + currentBill.upiId, false);
+  } catch (error) {
+    showStatus('Please copy manually: ' + currentBill.upiId, true);
+  }
+}
+</script>
+</body>
+</html>
+
+      
