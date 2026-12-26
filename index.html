@@ -12,9 +12,11 @@
       --muted: #a1a1aa;
       --accent: #38bdf8;
       --accent-hover: #0ea5e9;
+      --green: #22c55e;
       --border: #222222;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
@@ -29,18 +31,53 @@
       border-bottom: 1px solid var(--border);
     }
     h1 { font-size: 2.2rem; letter-spacing: -0.5px; margin-bottom: 10px; }
-    .tagline { color: var(--muted); font-size: 1.05rem; max-width: 560px; margin: 0 auto 24px; }
+    .tagline { color: var(--muted); font-size: 1.05rem; max-width: 580px; margin: 0 auto 24px; }
     .btn {
       display: inline-block;
       background: var(--accent);
       color: #000000;
       font-weight: 700;
       text-decoration: none;
-      padding: 13px 28px;
+      padding: 13px 26px;
       border-radius: 10px;
       transition: background 0.2s;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
     }
     .btn:hover { background: var(--accent-hover); }
+    .btn-green {
+      background: var(--green);
+      color: #000000;
+    }
+    .btn-green:hover { background: #16a34a; }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .btn-outline:hover {
+      background: var(--accent);
+      color: #000000;
+    }
+    .btn-sm {
+      display: inline-block;
+      margin-top: 12px;
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-sm:hover {
+      background: var(--accent);
+      color: #000000;
+    }
     section { padding: 36px 0; border-bottom: 1px solid var(--border); }
     h2 { font-size: 1.35rem; margin-bottom: 18px; color: var(--accent); }
     .grid {
@@ -58,7 +95,7 @@
     .card p { color: var(--muted); font-size: 0.92rem; }
     .mentors {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 20px;
     }
     .mentor-card {
@@ -67,7 +104,7 @@
       border-radius: 12px;
       padding: 20px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 16px;
     }
     .mentor-card img {
@@ -79,24 +116,158 @@
       flex-shrink: 0;
     }
     .mentor-card h3 { font-size: 1.05rem; margin-bottom: 2px; }
-    .mentor-card span { color: var(--accent); font-size: 0.85rem; display: block; margin-bottom: 4px; }
+    .mentor-card span { color: var(--accent); font-size: 0.84rem; font-weight: 600; display: block; margin-bottom: 6px; }
     .mentor-card p { color: var(--muted); font-size: 0.88rem; }
+
+    /* Booking & Payment Section */
+    .booking-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .fee-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .booking-box p.sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input, select {
+      width: 100%;
+      background: #000000;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-size: 0.92rem;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .slot-btn {
+      background: #000000;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .slot-btn:hover, .slot-btn.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Digital Bill / Invoice Card */
+    .bill-card {
+      display: none;
+      margin-top: 24px;
+      background: #050505;
+      border: 1px dashed var(--accent);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .bill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .bill-header h3 { color: var(--accent); font-size: 1.1rem; }
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 0.92rem;
+      border-bottom: 1px solid #141414;
+      gap: 12px;
+    }
+    .bill-row span:first-child { color: var(--muted); }
+    .bill-row span:last-child { text-align: right; word-break: break-all; }
+    .bill-total {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .pay-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .status-msg {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .status-ok {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid var(--green);
+      color: var(--green);
+    }
+    .status-err {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid #ef4444;
+      color: #ef4444;
+    }
     footer {
       text-align: center;
       padding: 28px 0 12px;
       color: var(--muted);
       font-size: 0.88rem;
+      line-height: 1.8;
     }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>Code_NeetPG</h1>
+      <h1>CODE Neet Pg / INICET / FMGE</h1>
       <p class="tagline">
         Peer mentorship, high-yield daily quizzes, PYQ breakdowns &amp; structured guidance for NEET PG, INI-CET, FMGE &amp; UPSC CMS aspirants.
       </p>
-      <a href="https://t.me/CODE_NEETPG" target="_blank" rel="noopener" class="btn">
+      <a href="https://t.me" target="_blank" rel="noopener" class="btn">
         Join Telegram Channel
       </a>
     </header>
@@ -123,27 +294,45 @@
       <h2>Mentors</h2>
       <div class="mentors">
         <div class="mentor-card">
-          <img src="IMG_20261225_130913_340~2.jpg" alt="Deergha" />
+          <img src="IMG_20261225_130913_340~2.jpg" alt="Dr. Deergha Jain" />
           <div>
-            <h3>Dr.Deergha Jain</h3>
-            <span>Co-Mentor</span>
-            <p>INICET May '26 Rank 1933 & Neet PG '26 Rank 6518. Focuses on clinical integration, PYQ mapping &amp; high-yield revision strategies.</p>
+            <h3>Dr. Deergha Jain</h3>
+            <span>INI-CET May '26 AIR 1933 &bull; NEET PG '26 AIR 6518 &bull; UPSC CMS '26 Selected</span>
+            <p>Focuses on clinical integration, PYQ mapping &amp; high-yield revision strategies.</p>
+            <a href="#book-session" onclick="selectMentor('Dr. Deergha Jain')" class="btn-sm">
+              Book 1:1 Session (₹100)
+            </a>
           </div>
         </div>
         <div class="mentor-card">
-          <img src="IMG_20261225_130902_940.jpg" alt="Ashutosh" />
+          <img src="IMG_20261225_130902_940.jpg" alt="Dr. Ashutosh Chaturvedi" />
           <div>
-            <h3>Dr.Ashutosh Chaturvedi</h3>
-            <span>Co-Mentor </span>
-            <p>Neet PG '26 Rank 6114. Focuses on daily quiz modules, rapid recall &amp; exam-day temperament.</p>
+            <h3>Dr. Ashutosh Chaturvedi</h3>
+            <span>MD Paediatrics, SMS Medical College &bull; NEET PG '26 AIR 6114 &bull; UPSC CMS '26 Selected</span>
+            <p>Focuses on daily quiz modules, rapid recall &amp; exam-day temperament.</p>
+            <a href="#book-session" onclick="selectMentor('Dr. Ashutosh Chaturvedi')" class="btn-sm">
+              Book 1:1 Session (₹100)
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <footer>
-      <p>&copy; 2026 Code_NeetPG &bull; <a href="https://t.me/CODE_NEETPG" style="color: var(--accent); text-decoration: none;">@CODE_NeetPG</a></p>
-    </footer>
-  </div>
-</body>
-</html>
+    <section id="book-session">
+      <h2>Book a 1:1 Mentorship Session</h2>
+      <div class="booking-box">
+        <div class="fee-badge">Session Fee: ₹100 / Session</div>
+        <p class="sub">Fill in your details, choose a slot, pay ₹100 via UPI, and confirm your booking to receive your invoice.</p>
+        
+        <div class="form-grid">
+          <div>
+            <label for="mentor">Choose Mentor</label>
+            <select id="mentor">
+              <option value="Dr. Deergha Jain">Dr. Deergha Jain (₹100)</option>
+              <option value="Dr. Ashutosh Chaturvedi">Dr. Ashutosh Chaturvedi (₹100)</option>
+              <option value="Both Mentors">Both Mentors (₹100)</option>
+            </select>
+          </div>
+          <div>
+            
+    
